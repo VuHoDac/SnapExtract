@@ -1,0 +1,43 @@
+# Normalize text line endings in the repo; check out with native endings
+* text=auto
+
+# Source and project files
+*.cs        text diff=csharp
+*.xaml      text
+*.csproj    text
+*.props     text
+*.targets   text
+*.slnx      text
+*.json      text
+*.xml       text
+*.config    text
+*.md        text
+*.sql       text
+*.txt       text
+*.csv       text
+
+# Windows-only scripts and manifests keep CRLF
+*.ps1       text eol=crlf
+*.cmd       text eol=crlf
+*.bat       text eol=crlf
+*.sln       text eol=crlf
+
+# Shell scripts keep LF
+*.sh        text eol=lf
+
+# Binary assets: no EOL conversion, no text diff
+*.traineddata binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.bmp       binary
+*.gif       binary
+*.tif       binary
+*.tiff      binary
+*.ico       binary
+*.pdf       binary
+*.xlsx      binary
+*.dll       binary
+*.exe       binary
+*.msix      binary
+*.pfx       binary
