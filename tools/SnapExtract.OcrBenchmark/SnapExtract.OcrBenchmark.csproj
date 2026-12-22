@@ -8,11 +8,24 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <RootNamespace>SnapExtract.OcrBenchmark</RootNamespace>
+    <!-- WPF imaging renders the synthetic corpus; unsafe is required by Tesseract's PixData.SetDataByte(uint*, ...). Tool-only. -->
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <!-- The WPF SDK drops System.IO from implicit usings (Path ambiguity with System.Windows.Shapes, which this tool does not use). -->
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SnapExtract.Core\SnapExtract.Core.csproj" />
     <ProjectReference Include="..\..\src\SnapExtract.Infrastructure\SnapExtract.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Version pinned centrally (5.2.0); referenced here only for the Step 3 spike/benchmark. -->
+    <PackageReference Include="Tesseract" />
   </ItemGroup>
 
 </Project>
