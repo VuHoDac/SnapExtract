@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SnapExtract.Core/SnapExtract.Core.csproj" />
+    <Project Path="src/SnapExtract.Application/SnapExtract.Application.csproj" />
+    <Project Path="src/SnapExtract.Infrastructure/SnapExtract.Infrastructure.csproj" />
+    <Project Path="src/SnapExtract.App/SnapExtract.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SnapExtract.Tests/SnapExtract.Tests.csproj" />
+    <Project Path="tests/SnapExtract.Infrastructure.Tests/SnapExtract.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SnapExtract.OcrBenchmark/SnapExtract.OcrBenchmark.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,33 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Lets the SixLabors.Fonts pin below override ClosedXML's transitive [1.0.0, 3.0.0) range. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- App / presentation -->
+  <ItemGroup>
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- Infrastructure: Microsoft.* pinned to the 10.0.x line (.NET 11 packages must not be picked up) -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
+    <PackageVersion Include="ClosedXML" Version="0.105.1" />
+    <!-- 1.0.x is Apache-2.0; 2.x+ is under the Six Labors Split License. -->
+    <PackageVersion Include="SixLabors.Fonts" Version="1.0.1" />
+    <!-- Pending Step 3 benchmark decision; native Tesseract 5.0.0 + Leptonica 1.82, x64/x86 only. -->
+    <PackageVersion Include="Tesseract" Version="5.2.0" />
+  </ItemGroup>
+
+  <!-- Tests -->
+  <ItemGroup>
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure unit tests for Core + Application: plain net10.0, no Windows dependency. -->
+  <PropertyGroup>
+    <TargetFramework>$(SnapExtractNetTfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SnapExtract.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SnapExtract.Core\SnapExtract.Core.csproj" />
+    <ProjectReference Include="..\..\src\SnapExtract.Application\SnapExtract.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(SnapExtractNetTfm)</TargetFramework>
+    <RootNamespace>SnapExtract.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SnapExtract.Core\SnapExtract.Core.csproj" />
+  </ItemGroup>
+
+</Project>

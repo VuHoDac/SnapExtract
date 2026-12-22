@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(SnapExtractWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SnapExtractMinWindowsVersion)</SupportedOSPlatformVersion>
+    <RootNamespace>SnapExtract.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SnapExtract.Core\SnapExtract.Core.csproj" />
+    <ProjectReference Include="..\SnapExtract.Application\SnapExtract.Application.csproj" />
+  </ItemGroup>
+
+</Project>

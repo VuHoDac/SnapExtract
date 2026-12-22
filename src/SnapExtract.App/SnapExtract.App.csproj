@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(SnapExtractWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SnapExtractMinWindowsVersion)</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SnapExtract.App</RootNamespace>
+    <AssemblyName>SnapExtract</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- x64 only: native OCR binaries ship for x64; framework-dependent, not single-file (native loader needs x64\ folder). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SnapExtract.Application\SnapExtract.Application.csproj" />
+    <!-- Referenced only for DI registration in Composition/. -->
+    <ProjectReference Include="..\SnapExtract.Infrastructure\SnapExtract.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+
+</Project>
