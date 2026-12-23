@@ -9,10 +9,13 @@ namespace SnapExtract.OcrBenchmark.Benchmark;
 // Prints every numeric/diacritic mismatch for one configuration so failures can be classified; synthetic corpus only.
 internal static class Diagnostics
 {
-    public static int Run(string modelsRoot, string modelSet, string language, PageSegMode segMode)
+    public static int Run(string modelsRoot, string modelSet, string language, PageSegMode segMode, Mitigation? mitigation = null)
     {
         ModelManifest.Verify(modelsRoot);
-        using var engine = new TesseractBenchEngine(modelsRoot, modelSet, language, segMode);
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        using IBenchEngine engine = mitigation is null
+            ? new TesseractBenchEngine(modelsRoot, modelSet, language, segMode)
+            : new MitigatedTesseractBenchEngine(modelsRoot, modelSet, language, segMode, mitigation);
         Console.WriteLine($"Diagnostics for {engine.Id} (300 DPI clean)");
 
         foreach (var doc in CorpusDocuments.All)

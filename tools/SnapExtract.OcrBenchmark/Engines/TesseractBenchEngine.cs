@@ -43,9 +43,18 @@ internal sealed class TesseractBenchEngine : IBenchEngine
     {
         using var pix = ToPix(page);
         using var result = _engine.Process(pix, _segMode);
+        var words = ReadWords(result, out var withoutBox);
+        WordsWithoutBox += withoutBox;
+        return new OcrPageResult(page.PageNumber, page.Width, page.Height, words, Info, Info.AvailableLanguages);
+    }
+
+    // Shared with the mitigation engine so both read words identically.
+    internal static List<CoreOcrWord> ReadWords(Page result, out int wordsWithoutBox)
+    {
         using var iterator = result.GetIterator();
 
         var words = new List<CoreOcrWord>();
+        wordsWithoutBox = 0;
         int block = -1, line = -1, indexInLine = 0;
         iterator.Begin();
         do
@@ -74,7 +83,7 @@ internal sealed class TesseractBenchEngine : IBenchEngine
             }
             else
             {
-                WordsWithoutBox++;
+                wordsWithoutBox++;
                 bounds = new BoundingBox(0, 0, 0, 0);
             }
 
@@ -89,7 +98,7 @@ internal sealed class TesseractBenchEngine : IBenchEngine
         }
         while (iterator.Next(PageIteratorLevel.Word));
 
-        return new OcrPageResult(page.PageNumber, page.Width, page.Height, words, Info, Info.AvailableLanguages);
+        return words;
     }
 
     // Raw Gray8 copy via Leptonica's own byte accessor: no encoded image ever reaches the native decoders.

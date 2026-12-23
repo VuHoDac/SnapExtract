@@ -36,12 +36,28 @@ internal static class Program
                     Require("models"),
                     Require("modelset"),
                     Require("lang"),
-                    Enum.Parse<Tesseract.PageSegMode>(Require("psm"))),
+                    Enum.Parse<Tesseract.PageSegMode>(Require("psm")),
+                    Optional("mitigation") switch
+                    {
+                        null => null,
+                        "lines" => new Engines.Mitigation(true, false),
+                        "num" => new Engines.Mitigation(false, true),
+                        "lines+num" => new Engines.Mitigation(true, true),
+                        var other => throw new BenchmarkException($"Unknown --mitigation '{other}'."),
+                    }),
                 "run" => BenchmarkRunner.Run(new BenchmarkSettings(
                     Require("models"),
                     Require("report"),
                     Require("raw"),
                     "SnapExtract.OcrBenchmark " + string.Join(' ', args))),
+                "mitigate" => MitigationRunner.Run(new MitigationSettings(
+                    Require("models"),
+                    Require("report"),
+                    Require("raw"),
+                    Require("baseline-raw"),
+                    Require("images"),
+                    "SnapExtract.OcrBenchmark " + string.Join(' ', args))),
+                "linediff" => MitigationRunner.LineRemovalDiff(Require("out"), Require("doc"), Require("degradation"), Optional("realign") == "true", int.Parse(Optional("dpi") ?? "300", CultureInfo.InvariantCulture)),
                 _ => Usage(),
             };
         }
@@ -99,8 +115,10 @@ internal static class Program
               spike-native --models <dir> [--report <md>]
               spike-pdf    --models <dir> --work <dir> [--report <md>]
               corpus       --out <dir>
-              diagnose     --models <dir> --modelset fast|best --lang <tess langs> --psm Auto|SingleColumn|SingleBlock
+              diagnose     --models <dir> --modelset fast|best --lang <tess langs> --psm Auto|SingleColumn|SingleBlock [--mitigation lines|num|lines+num]
               run          --models <dir> --report <md> --raw <csv>
+              mitigate     --models <dir> --report <md> --raw <csv> --baseline-raw <archived csv> --images <dir>
+              linediff     --out <dir> --doc <id> --degradation Clean|Noise|Skew|Jpeg [--realign true] [--dpi 150|200|300]
             """);
         return 2;
     }
