@@ -8,6 +8,8 @@
     <OutputType>Exe</OutputType>
     <IsTestProject>true</IsTestProject>
     <RootNamespace>SnapExtract.Infrastructure.Tests</RootNamespace>
+    <!-- WPF imaging encoders generate the synthetic test images in memory. -->
+    <UseWPF>true</UseWPF>
   </PropertyGroup>
 
   <ItemGroup>

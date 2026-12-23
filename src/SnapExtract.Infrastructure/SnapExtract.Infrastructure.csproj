@@ -4,6 +4,8 @@
     <TargetFramework>$(SnapExtractWindowsTfm)</TargetFramework>
     <SupportedOSPlatformVersion>$(SnapExtractMinWindowsVersion)</SupportedOSPlatformVersion>
     <RootNamespace>SnapExtract.Infrastructure</RootNamespace>
+    <!-- WPF imaging (PresentationCore) is the managed WIC wrapper used by Imaging/; framework reference only, no NuGet package. -->
+    <UseWPF>true</UseWPF>
   </PropertyGroup>
 
   <ItemGroup>

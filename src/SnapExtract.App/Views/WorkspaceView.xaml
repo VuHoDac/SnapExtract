@@ -1,0 +1,102 @@
+<UserControl x:Class="SnapExtract.App.Views.WorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SnapExtract.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:WorkspaceViewModel}"
+             d:DesignWidth="900" d:DesignHeight="600"
+             AllowDrop="True"
+             DragEnter="OnDragOver"
+             DragOver="OnDragOver"
+             DragLeave="OnDragLeave"
+             Drop="OnDrop">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="ToolButton" TargetType="Button">
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="MinWidth" Value="32" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Transparent background: drops must hit-test over empty areas too. -->
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="12,10,12,8" LastChildFill="True">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenImageCommand}" ToolTip="Open an image (Ctrl+O)" FontWeight="SemiBold">
+                    Open Image…
+                </Button>
+                <Rectangle Width="1" Fill="#CCC" Margin="4,2,10,2" />
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ZoomOutCommand}" ToolTip="Zoom out (Ctrl+−)" Content="−" />
+                <TextBlock Text="{Binding ZoomText}" VerticalAlignment="Center" MinWidth="48" TextAlignment="Center" Margin="0,0,6,0" />
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ZoomInCommand}" ToolTip="Zoom in (Ctrl++)" Content="+" />
+                <Button Style="{StaticResource ToolButton}" Command="{Binding FitToWindowCommand}" ToolTip="Fit to window (Ctrl+0)" Content="Fit to Window" />
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ActualSizeCommand}" ToolTip="Actual size (Ctrl+1)" Content="100%" />
+            </StackPanel>
+            <TextBlock Text="{Binding DocumentInfo}" VerticalAlignment="Center" HorizontalAlignment="Right"
+                       TextTrimming="CharacterEllipsis" Foreground="#555" Margin="12,0,0,0" />
+        </DockPanel>
+
+        <Border Grid.Row="1" Margin="12,0,12,8" Padding="10,6" CornerRadius="3"
+                Background="#FDECEA" BorderBrush="#E0A39C" BorderThickness="1"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Command="{Binding DismissErrorCommand}" Content="Dismiss" Padding="8,2" Margin="12,0,0,0" />
+                <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#8A1F11" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Margin="12,0,12,8" Padding="10,6" CornerRadius="3"
+                Background="#FFF6DD" BorderBrush="#E5CC85" BorderThickness="1"
+                Visibility="{Binding HasPageNotice, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding PageNotice}" TextWrapping="Wrap" Foreground="#6B5200" />
+        </Border>
+
+        <Grid Grid.Row="3" x:Name="PreviewHost" Margin="12,0,12,12" Background="#F3F3F3" ClipToBounds="True"
+              SizeChanged="OnPreviewHostSizeChanged">
+            <ScrollViewer x:Name="PreviewScroll"
+                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}"
+                          PreviewMouseWheel="OnPreviewMouseWheel">
+                <Image Source="{Binding PreviewImage}" Stretch="None"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True">
+                    <Image.LayoutTransform>
+                        <ScaleTransform ScaleX="{Binding Zoom}" ScaleY="{Binding Zoom}" />
+                    </Image.LayoutTransform>
+                </Image>
+            </ScrollViewer>
+
+            <Grid Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVisibility}}" Margin="24">
+                <Rectangle Stroke="#A0A0A0" StrokeThickness="2" StrokeDashArray="4 3" RadiusX="6" RadiusY="6" />
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Drop an image here" FontSize="20" HorizontalAlignment="Center" />
+                    <TextBlock Text="PNG, JPEG, TIFF or BMP" Foreground="#666" HorizontalAlignment="Center" Margin="0,6,0,14" />
+                    <Button Command="{Binding OpenImageCommand}" Content="Open Image…" Padding="16,6" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <Border Background="#B3FFFFFF" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ProgressBar IsIndeterminate="True" Width="220" Height="6" />
+                    <TextBlock Text="Loading image…" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="DropHighlight" Visibility="Collapsed" IsHitTestVisible="False"
+                    Background="#220078D4" BorderBrush="#0078D4" BorderThickness="3">
+                <TextBlock Text="Drop to open" FontSize="20" Foreground="#005A9E"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

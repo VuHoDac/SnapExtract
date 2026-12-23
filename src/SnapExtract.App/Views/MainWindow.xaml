@@ -4,11 +4,30 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:SnapExtract.App.ViewModels"
+        xmlns:views="clr-namespace:SnapExtract.App.Views"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:ShellViewModel}"
         Title="{Binding Title}"
         Width="1200" Height="800"
         MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen">
-    <Grid />
+    <Window.InputBindings>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding Workspace.OpenImageCommand}" />
+        <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding Workspace.ZoomInCommand}" />
+        <KeyBinding Key="Add" Modifiers="Control" Command="{Binding Workspace.ZoomInCommand}" />
+        <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding Workspace.ZoomOutCommand}" />
+        <KeyBinding Key="Subtract" Modifiers="Control" Command="{Binding Workspace.ZoomOutCommand}" />
+        <KeyBinding Key="D0" Modifiers="Control" Command="{Binding Workspace.FitToWindowCommand}" />
+        <KeyBinding Key="D1" Modifiers="Control" Command="{Binding Workspace.ActualSizeCommand}" />
+    </Window.InputBindings>
+
+    <DockPanel>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="{Binding Workspace.StatusMessage}" />
+            </StatusBarItem>
+        </StatusBar>
+
+        <views:WorkspaceView DataContext="{Binding Workspace}" />
+    </DockPanel>
 </Window>
