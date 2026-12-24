@@ -13,4 +13,25 @@
     <ProjectReference Include="..\SnapExtract.Application\SnapExtract.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Provisional OCR adapter (Ocr/); version pinned centrally. Its x64\ and x86\ natives copy to every referencing project's output. -->
+    <PackageReference Include="Tesseract" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pinned OCR models, copied to tessdata\ in every referencing project's build and publish output; see docs/tessdata-sources.md. -->
+    <None Include="..\..\assets\tessdata\eng.traineddata" Link="tessdata\eng.traineddata" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Sha256="7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2" />
+    <None Include="..\..\assets\tessdata\vie.traineddata" Link="tessdata\vie.traineddata" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Sha256="79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1" />
+  </ItemGroup>
+
+  <!-- Fails the build when a model file is missing or differs from its pinned SHA-256. -->
+  <Target Name="VerifyTessdata" BeforeTargets="BeforeBuild">
+    <VerifyFileHash File="%(None.FullPath)" Hash="%(None.Sha256)" Algorithm="SHA256" Condition="'%(None.Sha256)' != ''" />
+  </Target>
+
+  <ItemGroup>
+    <!-- Native-free OCR mapping helpers are internal and unit-tested directly. -->
+    <InternalsVisibleTo Include="SnapExtract.Infrastructure.Tests" />
+  </ItemGroup>
+
 </Project>

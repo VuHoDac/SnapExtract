@@ -5,7 +5,7 @@ namespace SnapExtract.Core.Settings;
 // Secrets (API keys) are deliberately absent: they live only in ISecretStore.
 public sealed record AppSettings
 {
-    // Default language set is provisional until the Step 3 benchmark picks the model configuration.
+    // English is the default because Europe and the Americas are the primary markets, not because of benchmark results.
     public IReadOnlyList<OcrLanguage> OcrLanguages
     {
         get;
@@ -19,7 +19,7 @@ public sealed record AppSettings
 
             field = value.Distinct().ToArray();
         }
-    } = [OcrLanguage.English, OcrLanguage.Vietnamese];
+    } = [OcrLanguage.English];
 
     // When false, nothing from processed documents is written to SQLite.
     public bool KeepHistory { get; init; } = true;

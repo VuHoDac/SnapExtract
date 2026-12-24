@@ -5,6 +5,7 @@ using SnapExtract.App.Views;
 using SnapExtract.Application.Import;
 using SnapExtract.Core.Abstractions;
 using SnapExtract.Infrastructure.Imaging;
+using SnapExtract.Infrastructure.Ocr;
 
 namespace SnapExtract.App.Composition;
 
@@ -17,6 +18,10 @@ public static class ServiceRegistration
         services.AddSingleton(new ImageImportLimits());
         services.AddSingleton<IDocumentLoader, WicImageLoader>();
         services.AddSingleton<IDocumentImportService, DocumentImportService>();
+
+        // OCR: provisional Tesseract adapter; it starts lazily, so missing models surface as OcrEngineException on first use, not at startup.
+        services.AddSingleton(new TesseractOcrOptions());
+        services.AddSingleton<IOcrEngine, TesseractOcrEngine>();
 
         services.AddSingleton<IFilePickerService, FilePickerService>();
         services.AddSingleton<WorkspaceViewModel>();
