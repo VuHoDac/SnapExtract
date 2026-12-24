@@ -13,6 +13,9 @@
         WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Key="O" Modifiers="Control" Command="{Binding Workspace.OpenImageCommand}" />
+        <KeyBinding Key="R" Modifiers="Control" Command="{Binding Workspace.TextResult.RunOcrCommand}" />
+        <KeyBinding Key="C" Modifiers="Control+Shift" Command="{Binding Workspace.TextResult.CopyTextCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding Workspace.TextResult.SaveTextCommand}" />
         <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding Workspace.ZoomInCommand}" />
         <KeyBinding Key="Add" Modifiers="Control" Command="{Binding Workspace.ZoomInCommand}" />
         <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding Workspace.ZoomOutCommand}" />

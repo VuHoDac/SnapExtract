@@ -2,8 +2,10 @@ using Microsoft.Extensions.DependencyInjection;
 using SnapExtract.App.Services;
 using SnapExtract.App.ViewModels;
 using SnapExtract.App.Views;
+using SnapExtract.Application.Export;
 using SnapExtract.Application.Import;
 using SnapExtract.Core.Abstractions;
+using SnapExtract.Core.Settings;
 using SnapExtract.Infrastructure.Imaging;
 using SnapExtract.Infrastructure.Ocr;
 
@@ -23,7 +25,14 @@ public static class ServiceRegistration
         services.AddSingleton(new TesseractOcrOptions());
         services.AddSingleton<IOcrEngine, TesseractOcrEngine>();
 
+        // Built-in defaults until settings persistence (ISettingsStore) exists.
+        services.AddSingleton(new AppSettings());
+
         services.AddSingleton<IFilePickerService, FilePickerService>();
+        services.AddSingleton<IClipboardService, ClipboardService>();
+        services.AddSingleton<IConfirmationService, ConfirmationService>();
+        services.AddSingleton<TextFileExporter>();
+        services.AddSingleton<TextResultViewModel>();
         services.AddSingleton<WorkspaceViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

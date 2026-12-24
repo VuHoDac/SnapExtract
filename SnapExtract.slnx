@@ -13,6 +13,7 @@
     <Project Path="src/SnapExtract.App/SnapExtract.App.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/SnapExtract.App.Tests/SnapExtract.App.Tests.csproj" />
     <Project Path="tests/SnapExtract.Tests/SnapExtract.Tests.csproj" />
     <Project Path="tests/SnapExtract.Infrastructure.Tests/SnapExtract.Infrastructure.Tests.csproj" />
   </Folder>

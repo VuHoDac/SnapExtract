@@ -25,13 +25,17 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     private double _viewportWidth;
     private double _viewportHeight;
 
-    public WorkspaceViewModel(IDocumentImportService importService, IFilePickerService filePicker)
+    public WorkspaceViewModel(IDocumentImportService importService, IFilePickerService filePicker, TextResultViewModel textResult)
     {
         ArgumentNullException.ThrowIfNull(importService);
         ArgumentNullException.ThrowIfNull(filePicker);
+        ArgumentNullException.ThrowIfNull(textResult);
         _importService = importService;
         _filePicker = filePicker;
+        TextResult = textResult;
     }
+
+    public TextResultViewModel TextResult { get; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasImage), nameof(ShowEmptyState))]
@@ -212,6 +216,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         var document = imported.Document;
 
         PreviewImage = preview;
+        TextResult.SetPage(page, document.DisplayName);
         DocumentInfo = string.Format(
             CultureInfo.CurrentCulture,
             "{0}  ·  {1:N0} × {2:N0} px  ·  {3} DPI  ·  {4}",

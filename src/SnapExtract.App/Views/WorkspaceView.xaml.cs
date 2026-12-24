@@ -52,6 +52,31 @@ public partial class WorkspaceView : UserControl
         }
     }
 
+    // TextBox handles drag events itself and refuses files, so file drops are intercepted before it sees them.
+    private void OnEditorPreviewDragOver(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            OnDragOver(sender, e);
+        }
+    }
+
+    private void OnEditorPreviewDragLeave(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            OnDragLeave(sender, e);
+        }
+    }
+
+    private void OnEditorPreviewDrop(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            OnDrop(sender, e);
+        }
+    }
+
     private void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
         if (Keyboard.Modifiers != ModifierKeys.Control || ViewModel is not { } viewModel)

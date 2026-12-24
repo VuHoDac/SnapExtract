@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- View model and WPF layout tests; Windows-only and x64 like the App it references. -->
+  <PropertyGroup>
+    <TargetFramework>$(SnapExtractWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SnapExtractMinWindowsVersion)</SupportedOSPlatformVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SnapExtract.App.Tests</RootNamespace>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SnapExtract.App\SnapExtract.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+</Project>

@@ -61,42 +61,139 @@
             <TextBlock Text="{Binding PageNotice}" TextWrapping="Wrap" Foreground="#6B5200" />
         </Border>
 
-        <Grid Grid.Row="3" x:Name="PreviewHost" Margin="12,0,12,12" Background="#F3F3F3" ClipToBounds="True"
-              SizeChanged="OnPreviewHostSizeChanged">
-            <ScrollViewer x:Name="PreviewScroll"
-                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                          Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}"
-                          PreviewMouseWheel="OnPreviewMouseWheel">
-                <Image Source="{Binding PreviewImage}" Stretch="None"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                       RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True">
-                    <Image.LayoutTransform>
-                        <ScaleTransform ScaleX="{Binding Zoom}" ScaleY="{Binding Zoom}" />
-                    </Image.LayoutTransform>
-                </Image>
-            </ScrollViewer>
+        <Grid Grid.Row="3" Margin="12,0,12,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" MinWidth="300" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="2*" MinWidth="280" />
+            </Grid.ColumnDefinitions>
 
-            <Grid Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVisibility}}" Margin="24">
-                <Rectangle Stroke="#A0A0A0" StrokeThickness="2" StrokeDashArray="4 3" RadiusX="6" RadiusY="6" />
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="Drop an image here" FontSize="20" HorizontalAlignment="Center" />
-                    <TextBlock Text="PNG, JPEG, TIFF or BMP" Foreground="#666" HorizontalAlignment="Center" Margin="0,6,0,14" />
-                    <Button Command="{Binding OpenImageCommand}" Content="Open Image…" Padding="16,6" HorizontalAlignment="Center" />
-                </StackPanel>
+            <Grid Grid.Column="0" x:Name="PreviewHost" Background="#F3F3F3" ClipToBounds="True"
+                  SizeChanged="OnPreviewHostSizeChanged">
+                <ScrollViewer x:Name="PreviewScroll"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}"
+                              PreviewMouseWheel="OnPreviewMouseWheel">
+                    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Grid.LayoutTransform>
+                            <ScaleTransform ScaleX="{Binding Zoom}" ScaleY="{Binding Zoom}" />
+                        </Grid.LayoutTransform>
+
+                        <Image Source="{Binding PreviewImage}" Stretch="None"
+                               RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True" />
+
+                        <!-- The preview bitmap is fixed at 96 DPI, so OCR pixel coordinates are also layout coordinates here. -->
+                        <ItemsControl ItemsSource="{Binding TextResult.LowConfidenceWords}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding Bounds.X}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Bounds.Y}" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="{Binding Bounds.Width}" Height="{Binding Bounds.Height}"
+                                            Background="#55FFB300" BorderBrush="#E08A00" BorderThickness="1">
+                                        <Border.ToolTip>
+                                            <TextBlock>
+                                                <Run Text="{Binding Text, Mode=OneWay}" FontWeight="SemiBold" />
+                                                <Run Text="{Binding Confidence.Value, Mode=OneWay, StringFormat='{}confidence {0:P0}'}" />
+                                            </TextBlock>
+                                        </Border.ToolTip>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+
+                <Grid Visibility="{Binding ShowEmptyState, Converter={StaticResource BoolToVisibility}}" Margin="24">
+                    <Rectangle Stroke="#A0A0A0" StrokeThickness="2" StrokeDashArray="4 3" RadiusX="6" RadiusY="6" />
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Drop an image here" FontSize="20" HorizontalAlignment="Center" />
+                        <TextBlock Text="PNG, JPEG, TIFF or BMP" Foreground="#666" HorizontalAlignment="Center" Margin="0,6,0,14" />
+                        <Button Command="{Binding OpenImageCommand}" Content="Open Image…" Padding="16,6" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+
+                <Border Background="#B3FFFFFF" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ProgressBar IsIndeterminate="True" Width="220" Height="6" />
+                        <TextBlock Text="Loading image…" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="DropHighlight" Visibility="Collapsed" IsHitTestVisible="False"
+                        Background="#220078D4" BorderBrush="#0078D4" BorderThickness="3">
+                    <TextBlock Text="Drop to open" FontSize="20" Foreground="#005A9E"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
             </Grid>
 
-            <Border Background="#B3FFFFFF" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <ProgressBar IsIndeterminate="True" Width="220" Height="6" />
-                    <TextBlock Text="Loading image…" HorizontalAlignment="Center" Margin="0,10,0,0" />
-                </StackPanel>
-            </Border>
+            <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                          Background="Transparent" ResizeBehavior="PreviousAndNext" />
 
-            <Border x:Name="DropHighlight" Visibility="Collapsed" IsHitTestVisible="False"
-                    Background="#220078D4" BorderBrush="#0078D4" BorderThickness="3">
-                <TextBlock Text="Drop to open" FontSize="20" Foreground="#005A9E"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
+            <DockPanel Grid.Column="2" DataContext="{Binding TextResult}">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Language" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" DisplayMemberPath="DisplayName"
+                              IsEnabled="{Binding CanChangeLanguage}" MinWidth="130"
+                              AutomationProperties.Name="OCR language" ToolTip="Language of the text in the image" />
+                </StackPanel>
+
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <Button Style="{StaticResource ToolButton}" Command="{Binding RunOcrCommand}" Content="Run OCR"
+                            ToolTip="Recognize the text in the image (Ctrl+R)" FontWeight="SemiBold" />
+                    <Button Style="{StaticResource ToolButton}" Command="{Binding CancelOcrCommand}" Content="Cancel" ToolTip="Stop OCR"
+                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Style="{StaticResource ToolButton}" Command="{Binding CopyTextCommand}" Content="Copy Text"
+                            ToolTip="Copy all of the edited text (Ctrl+Shift+C)" />
+                    <Button Style="{StaticResource ToolButton}" Command="{Binding SaveTextCommand}" Content="Save as TXT…"
+                            ToolTip="Save the edited text to a file (Ctrl+S)" />
+                    <TextBlock Text="{Binding ActionFeedback}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="#555" />
+                </WrapPanel>
+
+                <!-- Indeterminate: the engine cannot report real progress from inside a page. -->
+                <ProgressBar DockPanel.Dock="Top" IsIndeterminate="{Binding IsRunning}" Height="6" Margin="0,0,0,8"
+                             Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock DockPanel.Dock="Top" Text="{Binding Message}" TextWrapping="Wrap" Margin="0,0,0,8">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#555" />
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                    <Setter Property="Foreground" Value="#8A1F11" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Grid>
+                    <!-- Read-only while OCR runs, so no edit can be lost when the new result arrives. -->
+                    <TextBox Text="{Binding EditedText, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="{Binding IsRunning}"
+                             AutomationProperties.Name="Recognized text"
+                             Visibility="{Binding HasText, Converter={StaticResource BoolToVisibility}}"
+                             AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" FontSize="14" Padding="8"
+                             PreviewDragEnter="OnEditorPreviewDragOver" PreviewDragOver="OnEditorPreviewDragOver"
+                             PreviewDragLeave="OnEditorPreviewDragLeave" PreviewDrop="OnEditorPreviewDrop" />
+
+                    <Border Background="#F3F3F3" Visibility="{Binding ShowPlaceholder, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding PlaceholderText}" Foreground="#666" TextWrapping="Wrap" TextAlignment="Center"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" />
+                    </Border>
+                </Grid>
+            </DockPanel>
         </Grid>
     </Grid>
 </UserControl>
